@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1320" />
+  <meta name="description" content="Interaktive Kinderkirche-App für die Gemeinde vollen Evangeliums Oldenburg." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>GvE Kinderkirche Komplett</title>
+</head>
+<body>
+  <div class="bg-cross">✝</div>
+  <main class="phone">
+    <header class="topbar">
+      <button class="brand" onclick="showPage('home')" aria-label="Startseite">
+        <span class="logo-mark">GvE</span>
+        <span><strong>Kinderkirche</strong><small id="modeSubtitle">Leiter-Modus · Oldenburg</small></span>
+      </button>
+      <div class="top-actions">
+        <button id="soundToggle" class="icon-btn" onclick="toggleSound()">🔊</button>
+        <button class="icon-btn" onclick="showPage('install')">📲</button>
+      </div>
+    </header>
+
+    <div class="mode-switch">
+      <button id="leaderModeBtn" class="active" onclick="setMode('leader')">👩‍🏫 Leiter</button>
+      <button id="kidModeBtn" onclick="setMode('kid')">🧒 Kinder</button>
+    </div>
+
+    <section id="home" class="page active">
+      <article class="hero gve-hero">
+        <span class="label">frei · evangelisch · lebendig</span>
+        <h1 id="homeHeadline">Jesus erleben. Kinder stärken. Familien segnen.</h1>
+        <p id="homeText">Eine moderne Kinderkirche-App im Stil der GvE Oldenburg: Lobpreis, Bibel, Gebet, Kreativität, Gemeinschaft und interaktive Spiele.</p>
+        <div class="hero-buttons">
+          <button onclick="showPage('interactive')" class="btn light">Spiele starten</button>
+          <button onclick="showPage('schedule')" class="btn ghost leader-only">Sonntag planen</button>
+        </div>
+      </article>
+
+      <article class="verse-card leader-only">
+        <span>Josua 24,15</span>
+        <h2>„Ich und mein Haus werden dem Herrn dienen.“</h2>
+        <p>Leitgedanke für Kinder, Eltern und Mitarbeitende.</p>
+      </article>
+
+      <div class="action-grid">
+        <button onclick="showPage('interactive')"><b>🎮 Spielen</b><small>interaktive Mini-Games</small></button>
+        <button onclick="showPage('songs')"><b>🎶 Lobpreis</b><small>Lieder & Bewegung</small></button>
+        <button onclick="showPage('stories')" class="leader-only"><b>📖 Bibel</b><small>lebendig erzählt</small></button>
+        <button onclick="showPage('crafts')" class="leader-only"><b>🎨 Kreativ</b><small>basteln & gestalten</small></button>
+        <button onclick="showPage('games')" class="leader-only"><b>🧸 Spiele-Ideen</b><small>bis 6 Jahre</small></button>
+      </div>
+
+      <article class="pastor-note leader-only">
+        <div class="avatar">GK</div>
+        <div><h2>Ein Ort für geistliche und kreative Entwicklung</h2><p>Kinder und Jugendliche haben einen besonderen Platz im Herzen der Gemeinde.</p></div>
+      </article>
+    </section>
+
+    <section id="interactive" class="page">
+      <div class="page-title"><span>🎮</span><div><h1>Interaktive Spiele</h1><p>Antippen, hören, bewegen und gemeinsam lernen.</p></div></div>
+      <article class="game-hero interactive-hero">
+        <span class="label">Kinder-Modus geeignet</span>
+        <h2>Große Buttons. Kurze Runden. Viel Freude.</h2>
+        <p>Die Spiele funktionieren ohne Lesen. Der Leiter kann die geistliche Botschaft danach kurz erklären.</p>
+      </article>
+      <div class="mini-game-tabs">
+        <button class="active" onclick="openMiniGame('sheep', this)">🐑 Schaf</button>
+        <button onclick="openMiniGame('dance', this)">🎵 Stopp</button>
+        <button onclick="openMiniGame('prayerWheel', this)">🙏 Rad</button>
+        <button onclick="openMiniGame('memory', this)">⭐ Paare</button>
+      </div>
+
+      <div id="game-sheep" class="mini-game active">
+        <article class="card play-card">
+          <h2>🐑 Finde das Schaf</h2>
+          <p class="leader-only"><b>Botschaft:</b> Jesus sucht und kennt jedes Kind.</p>
+          <div id="sheepBoard" class="sheep-board"></div>
+          <button class="btn primary" onclick="resetSheepGame()">Neu verstecken</button>
+          <p id="sheepMessage" class="game-message">Tippe auf einen Busch.</p>
+        </article>
+      </div>
+
+      <div id="game-dance" class="mini-game">
+        <article class="card play-card center">
+          <h2>🎵 Stopp-Tanz</h2>
+          <div id="danceEmoji" class="big-emoji">🕺</div>
+          <p id="danceStatus" class="game-message">Drücke Start. Wenn STOPP kommt: einfrieren!</p>
+          <div class="control-row">
+            <button class="btn primary" onclick="startDanceGame()">Start</button>
+            <button class="btn soft" onclick="stopDanceGame(true)">Stopp</button>
+          </div>
+          <p class="leader-only hint"><b>Gebetsmoment:</b> Nach jedem Stopp sagt ein Kind: „Danke Gott für …“</p>
+        </article>
+      </div>
+
+      <div id="game-prayerWheel" class="mini-game">
+        <article class="card play-card center">
+          <h2>🙏 Gebetsrad</h2>
+          <div class="wheel-wrap"><div id="prayerWheel" class="prayer-wheel">Danke</div></div>
+          <button class="btn primary" onclick="spinPrayerWheel()">Rad drehen</button>
+          <p id="wheelText" class="game-message">Wer dran ist, darf ein Wort oder Bild-Gebet sagen.</p>
+        </article>
+      </div>
+
+      <div id="game-memory" class="mini-game">
+        <article class="card play-card">
+          <h2>⭐ Bibel-Paare</h2>
+          <p class="leader-only">Finde gleiche Symbole: Herz, Kreuz, Haus und Licht.</p>
+          <div id="memoryBoard" class="memory-board"></div>
+          <button class="btn primary" onclick="resetMemoryGame()">Neu mischen</button>
+          <p id="memoryMessage" class="game-message">Tippe zwei Karten an.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="vision" class="page leader-only page-protected">
+      <div class="page-title"><span>🔥</span><div><h1>Vision</h1><p>Glaube, Begegnung und aktiver Dienst.</p></div></div>
+      <article class="card dark-card"><h2>Wir glauben an Jesus</h2><p>Jesus ist der Weg, die Wahrheit und das Leben. Die Kinderkirche lädt Kinder ein, ihn persönlich kennenzulernen.</p></article>
+      <article class="card"><h2>Moderne Gottesdienste</h2><p>Lebendige Musik, Bibel, Gebet und praktische Anwendungen für den Alltag der Kinder.</p></article>
+      <article class="card"><h2>Gemeinschaft statt allein</h2><p>Niemand wird allein gelassen: Kinder, Eltern und Mitarbeitende wachsen gemeinsam.</p></article>
+    </section>
+
+    <section id="schedule" class="page leader-only page-protected"><div class="page-title"><span>🗓️</span><div><h1>Sonntagsablauf</h1><p>60 Minuten klar, fröhlich und geistlich.</p></div></div><div id="scheduleList" class="list"></div></section>
+    <section id="songs" class="page"><div class="page-title"><span>🎶</span><div><h1>Lobpreis</h1><p>Lebendige Musik und moderne Lieder.</p></div></div><label class="searchbox leader-only">🔎<input id="songSearch" oninput="filterSongs(this.value)" placeholder="Lied oder Thema suchen" /></label><div id="songList" class="list"></div></section>
+    <section id="stories" class="page leader-only page-protected"><div class="page-title"><span>📖</span><div><h1>Bibelgeschichten</h1><p>Auf der Bibel aufgebaut, mit Aktivität.</p></div></div><div id="storyList" class="list"></div></section>
+    <section id="crafts" class="page leader-only page-protected"><div class="page-title"><span>🎨</span><div><h1>Kreativbereich</h1><p>Glaube wird sichtbar und greifbar.</p></div></div><div id="craftList" class="list"></div></section>
+    <section id="prayer" class="page"><div class="page-title"><span>🙏</span><div><h1>Gebet & Segen</h1><p>Persönliche Begegnung mit Gott.</p></div></div><article class="prayer-hero"><h2>Gebetsecke</h2><p>Kinder können Danke sagen, um Hilfe bitten und für Familie oder Freunde beten.</p></article><div id="prayerList" class="list"></div></section>
+    <section id="games" class="page leader-only page-protected"><div class="page-title"><span>🧸</span><div><h1>Spiele bis 6 Jahre</h1><p>Kurze Spiele mit Beispiel und Anleitung.</p></div></div><article class="game-hero"><span class="label">Kleinkinder & Vorschulkinder</span><h2>Einfach, fröhlich und sicher</h2><p>Alle Spiele funktionieren ohne Lesen, mit viel Bewegung und klaren Wiederholungen.</p></article><div id="gameList" class="list"></div></section>
+    <section id="install" class="page"><div class="page-title"><span>📱</span><div><h1>Android-App</h1><p>Als PWA installierbar.</p></div></div><article class="card dark-card"><span class="label">Android</span><h2>Auf Startbildschirm installieren</h2><p>In Chrome öffnen, Menü antippen und „App installieren“ wählen.</p><button id="installButton" class="btn light hidden">Jetzt installieren</button></article><article class="card"><h2>Offline bereit</h2><p>Der Ablauf, Lieder, Geschichten, Bastelideen und Spiele bleiben nach dem ersten Öffnen verfügbar.</p></article></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button data-tab="home" onclick="showPage('home')">⌂<span>Start</span></button>
+    <button data-tab="interactive" onclick="showPage('interactive')">▶<span>Spielen</span></button>
+    <button data-tab="songs" onclick="showPage('songs')">♫<span>Lobpreis</span></button>
+    <button data-tab="schedule" class="leader-only" onclick="showPage('schedule')">◷<span>Ablauf</span></button>
+    <button data-tab="stories" class="leader-only" onclick="showPage('stories')">✦<span>Bibel</span></button>
+    <button data-tab="crafts" class="leader-only" onclick="showPage('crafts')">✄<span>Kreativ</span></button>
+    <button data-tab="prayer" onclick="showPage('prayer')">✝<span>Gebet</span></button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
